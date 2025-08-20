@@ -1,0 +1,285 @@
+/* ============================================= */
+/*                CSS VARIABLES                  */
+/* ============================================= */
+:root {
+    --primary-color: #7f6ee9;     /* Warna utama */
+    --primary-light: #9a89f1;     /* Warna lebih terang untuk efek hover terang */
+    --primary-dark: #6756d0;      /* Warna lebih gelap untuk efek hover */
+    --text-color: #333;
+    --text-light: #666;
+    --light-gray: #f5f5f5;
+    --lighter-gray: #f9f9f9;
+    --border-color: #ddd;
+    --error-bg: #f8d7da;
+    --error-text: #721c24;
+    --success-bg: #d4edda;
+    --success-text: #155724;
+    --warning-bg: #fff3cd;
+    --warning-text: #856404;
+}
+
+/* ============================================= */
+/*                BASE STYLES                    */
+/* ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    color: var(--text-color);
+    background-color: var(--light-gray);
+    background-image: none;
+    background-size: cover;
+    background-position: center;
+    line-height: 1.6;
+}
+
+/* ============================================= */
+/*              LOGIN CONTAINER                  */
+/* ============================================= */
+.login-container {
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    background: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .welcome-section {
+        display: none;
+    }
+}
+
+/* ============================================= */
+/*              WELCOME SECTION                  */
+/* ============================================= */
+.welcome-section {
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #7f6ee9;
+    color :#f4f4ff;
+    padding: 2rem;
+}
+
+.welcome-section::before {
+    content: none;
+}
+
+.welcome-section h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.welcome-section p {
+    font-size: 1rem;
+    max-width: 70%;
+}
+
+.welcome-image {
+    max-width: 400px;
+    height: auto;
+    margin-bottom: 0.5rem;
+    z-index: 1;
+    position: relative;
+}
+
+
+/* ============================================= */
+/*              LOGIN SECTION                    */
+/* ============================================= */
+.login-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    background: #f4f4ff;
+    overflow-y: auto;
+}
+
+.login-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.login-header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* ============================================= */
+/*              FORM ELEMENTS                    */
+/* ============================================= */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.input-with-icon input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(62, 103, 200, 0.2);
+    outline: none;
+}
+
+/* Remember me checkbox */
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+.remember-me input {
+    margin-right: 0.5rem;
+}
+
+.remember-me label {
+    margin-bottom: 0;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+/* Forgot password link */
+.forgot-password {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-password:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================= */
+/*              BUTTON STYLES                    */
+/* ============================================= */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.login-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(62, 103, 200, 0.2);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================= */
+/*              MESSAGE STYLES                   */
+/* ============================================= */
+.error-msg {
+    background: var(--error-bg);
+    color: var(--error-text);
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.error-msg i {
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+.success-msg {
+    background: var(--success-bg);
+    color: var(--success-text);
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+/* ============================================= */
+/*              LINK STYLES                      */
+/* ============================================= */
+.register-link {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.register-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.register-link a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}

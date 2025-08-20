@@ -1,0 +1,244 @@
+/* ============================================= */
+/*                CSS VARIABLES                  */
+/* ============================================= */
+:root {
+    --primary-color: #7f6ee9;
+    --primary-light: #7f6ee9;
+    --primary-dark: #7f6ee9;
+    --success-color: #7f6ee9;
+    --error-color: #f44336;
+    --text-color: #7f6ee9;
+    --text-light: #7f6ee9;
+    --light-gray: #f5f5f5;
+    --lighter-gray: #f9f9f9;
+    --border-color: #ddd;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ============================================= */
+/*                BASE STYLES                    */
+/* ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f4f4ff;
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ============================================= */
+/*              CONTAINER STYLES                 */
+/* ============================================= */
+.registration-container {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.registration-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.registration-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.registration-header p {
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+.registration-form {
+    padding: 30px;
+}
+
+/* ============================================= */
+/*              FORM ELEMENTS                    */
+/* ============================================= */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #7f6ee9;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(62, 103, 200, 0.2);
+    outline: none;
+}
+
+/* Style dasar dropdown */
+select.form-control, #level-selector {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #7f6ee9; /* Border ungu */
+    border-radius: 6px;
+    background-color: white; /* Background ungu muda */
+    color: gray; /* Warna teks ungu tua */
+    font-size: 0.95rem;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237f6ee9'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    transition: all 0.3s ease;
+}
+
+/* Style saat dropdown aktif */
+select.form-control:focus, #level-selector:focus {
+    border-color: #5e4dbb;
+    box-shadow: 0 0 0 1px solid #7f6ee9;
+    outline: none;
+}
+
+/* Style untuk option */
+select.form-control option, #level-selector option {
+    background-color: white;
+    color:  gray;
+    padding: 10px;
+}
+
+/* Style untuk option yang dipilih */
+select.form-control option:checked, #level-selector option:checked {
+    background-color: white;
+    color: white;
+}
+
+/* Style untuk placeholder */
+select.form-control option[value=""][disabled], 
+#level-selector option[value=""][disabled] {
+    color: #7f6ee9;
+    opacity: 0.7;
+}
+
+/* ============================================= */
+/*              MESSAGE STYLES                   */
+/* ============================================= */
+.alert {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.alert i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: var(--error-color);
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: var(--success-color);
+}
+
+/* ============================================= */
+/*              BUTTON STYLES                    */
+/* ============================================= */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================= */
+/*              LINK STYLES                      */
+/* ============================================= */
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.login-link a {
+    color: gray;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.login-link a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================= */
+/*              RESPONSIVE STYLES                */
+/* ============================================= */
+@media (max-width: 576px) {
+    .registration-container {
+        border-radius: 0;
+    }
+    
+    body {
+        padding: 0;
+    }
+    
+    .registration-header {
+        padding: 20px;
+    }
+    
+    .registration-form {
+        padding: 20px;
+    }
+}
